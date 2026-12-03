@@ -4,6 +4,8 @@ A quiet macOS companion beside [Kitty](https://sw.kovidgoyal.net/kitty/). Captur
 
 Native SwiftUI. No web server, Electron, Python runtime, or package dependencies.
 
+![Sideband’s native window showing a local demo capture](docs/sideband.png)
+
 ## Install
 
 Requires **macOS 14 or later**, Kitty with its standalone `kitten` executable, and Apple's Command Line Tools (`xcode-select --install`).
@@ -66,7 +68,7 @@ Suggestions include a Copy button. Sideband has no command insertion or executio
 
 ## Capture and privacy
 
-Sideband reads Kitty's **display text**, not a lossless process I/O stream. It sees echoed commands and combined terminal output; it cannot reliably label stdin, stdout, stderr, or exit status. It does not log keystrokes or inspect your shell history, environment, or project files.
+Sideband reads Kitty's **display text**, not a lossless process I/O stream. It sees echoed commands and combined terminal output; it cannot reliably label stdin, stdout, stderr, or exit status. It does not log keystrokes or read shell-history or project files. Kitty's window-list response can include process arguments and environment fields; Sideband's decoder discards these. Only the editable context and conversation go to the assistant, not window metadata such as titles or working directories.
 
 Known token shapes, credential assignments, authorization headers, credential-bearing URLs, and private-key blocks are filtered before previewing and again before sending or copying. Filtering is best effort: **review the preview** for anything else sensitive. Recent context is capped at 40,000 characters; earlier text is omitted. The subprocess collector has a separate bounded output buffer and timeout.
 
