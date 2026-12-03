@@ -1,6 +1,7 @@
 import SwiftUI
 import SidebandCore
 
+@MainActor
 struct SettingsView: View {
     @EnvironmentObject private var preferences: Preferences
     @State private var apiKey = ""

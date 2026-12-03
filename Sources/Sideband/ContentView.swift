@@ -1,6 +1,7 @@
 import SwiftUI
 import SidebandCore
 
+@MainActor
 struct ContentView: View {
     @EnvironmentObject private var model: CompanionModel
     @EnvironmentObject private var preferences: Preferences

@@ -1,6 +1,7 @@
 import SwiftUI
 
 @main
+@MainActor
 struct SidebandApp: App {
     @StateObject private var model = CompanionModel()
     @StateObject private var preferences = Preferences()
@@ -29,6 +30,7 @@ struct SidebandApp: App {
     }
 }
 
+@MainActor
 private struct MenuContent: View {
     @Environment(\.openWindow) private var openWindow
     @EnvironmentObject private var model: CompanionModel
