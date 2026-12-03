@@ -1,0 +1,22 @@
+name: Build & test
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  macos:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test
+        run: swift test
+      - name: Build universal macOS app
+        run: ./scripts/build.sh --universal
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Sideband-macOS
+          path: dist/Sideband.zip
+          if-no-files-found: error
