@@ -15,8 +15,12 @@ jobs:
         run: swift test
       - name: Build universal macOS app
         run: ./scripts/build.sh --universal
+      - name: Render native preview
+        run: dist/Sideband.app/Contents/MacOS/Sideband --render-preview dist/Sideband-preview.png
       - uses: actions/upload-artifact@v4
         with:
           name: Sideband-macOS
-          path: dist/Sideband.zip
+          path: |
+            dist/Sideband.zip
+            dist/Sideband-preview.png
           if-no-files-found: error

@@ -9,6 +9,7 @@ var targets: [Target] = [
 #if os(macOS)
 products.append(.executable(name: "Sideband", targets: ["Sideband"]))
 targets.append(.executableTarget(name: "Sideband", dependencies: ["SidebandCore"]))
+targets.append(.testTarget(name: "SidebandAppTests", dependencies: ["Sideband", "SidebandCore"]))
 #endif
 
 let package = Package(

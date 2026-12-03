@@ -6,6 +6,13 @@ struct SidebandApp: App {
     @StateObject private var model = CompanionModel()
     @StateObject private var preferences = Preferences()
 
+    init() {
+        if let index = CommandLine.arguments.firstIndex(of: "--render-preview"),
+           CommandLine.arguments.indices.contains(index + 1) {
+            PreviewRenderer.render(to: CommandLine.arguments[index + 1])
+        }
+    }
+
     var body: some Scene {
         Window("Sideband", id: "companion") {
             ContentView().environmentObject(model).environmentObject(preferences)
